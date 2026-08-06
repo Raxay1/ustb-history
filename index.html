@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北京科技大学 · 校史档案</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">北科校史档案 <span>USTB History</span></a>
+        <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="navLinks">            <li><a href="index.html" class="active">首页</a></li>
+            <li><a href="index.html#timeline">时间线</a></li>
+            <li><a href="index.html#books">校史书架</a></li>
+            <li><a href="index.html#stories">精选故事</a></li>
+            <li><a href="chat.html" >校史问答</a></li></ul>
+        <div class="nav-search">
+            <input type="text" id="navSearch" placeholder="搜索校史..."
+                   onkeydown="if(event.key==='Enter')goSearch(this.value)">
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero-split">
+        <div class="hero-left">
+            <p class="hero-eyebrow">北京科技大学 · 校史档案</p>
+            <h1>追溯钢铁摇篮的<br>辉煌历程</h1>
+            <p class="subtitle">求实鼎新，见证七秩风华</p>
+            <div class="era-nav" id="eraNav"></div>
+        </div>
+        <div class="hero-right" id="heroBook"></div>
+    </header>
+
+    <!-- 校史书架 -->
+    <div id="books"></div>
+    <div class="container">
+        <div class="section-header">
+            <h2>校史书架</h2>
+            <p>珍藏文献 · 记录钢铁摇篮的光辉岁月</p>
+            <div class="divider"></div>
+        </div>
+        <div class="books-grid" id="booksGrid"></div>
+    </div>
+
+    <!-- 时间线 -->
+    <div id="timeline"></div>
+    <div class="container">
+        <div class="section-header">
+            <h2>校史时间线</h2>
+            <p>从北洋矿冶到钢铁摇篮</p>
+            <div class="divider"></div>
+        </div>
+        <div id="homeTimeline"></div>
+    </div>
+
+    <!-- 精选故事 -->
+    <div id="stories" class="container">
+        <div class="section-header">
+            <h2>精选历史故事</h2>
+            <p>回望峥嵘岁月，重温钢铁精神</p>
+            <div class="divider"></div>
+        </div>
+        <div class="featured-grid" id="featuredGrid"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>北京科技大学 · 校史档案 &mdash; 记录钢铁摇篮的光辉历程</p>
+        <p style="margin-top:4px;">数据来源：北京科技大学官网、校史馆、百度百科</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/books.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // 右侧展示第一本老书
+        var firstBook = BOOKS_DATA[0];
+        if (firstBook) {
+            document.getElementById('heroBook').innerHTML =
+                '<a href="book.html?id=' + firstBook.id + '" class="hero-book-card">'
+                + '<div class="hero-book-label">📚 校史珍藏</div>'
+                + '<img src="' + firstBook.cover + '" alt="' + firstBook.title + '">'
+                + '<div class="hero-book-title">' + firstBook.title + '</div>'
+                + '</a>';
+        }
+
+        // 年代导航
+        document.getElementById('eraNav').innerHTML = renderEraNav(null);
+
+        // 时间线
+        var timelineHTML = '';
+        ERAS.forEach(function(era) {
+            var eraEvents = HISTORY_DATA.filter(function(d) { return d.era === era; });
+            if (eraEvents.length === 0) return;
+            eraEvents.sort(function(a, b) { return a.year - b.year; });
+            timelineHTML += '<div class="home-timeline-era"><h3>' + era + '</h3>';
+            eraEvents.forEach(function(d) {
+                timelineHTML += '<div class="home-timeline-item" onclick="location.href=\'detail.html?id=' + d.id + '\'">'
+                    + '<span class="ht-year">' + d.year + '</span> ' + d.title + '</div>';
+            });
+            timelineHTML += '</div>';
+        });
+        document.getElementById('homeTimeline').innerHTML = timelineHTML;
+
+        // 精选故事
+        var featuredIds = [1, 3, 21, 8, 20, 10];
+        var featured = featuredIds.map(function(id) {
+            return HISTORY_DATA.find(function(d) { return d.id === id; });
+        }).filter(Boolean);
+        document.getElementById('featuredGrid').innerHTML = featured.map(function(d) {
+            return renderCard(d);
+        }).join('');
+
+        // 校史书架
+        var booksHTML = '';
+        BOOKS_DATA.forEach(function(b) {
+            booksHTML += '<div class="book-card" onclick="location.href=\'book.html?id=' + b.id + '\'">'
+                + '<div class="book-cover-wrap"><img src="' + b.cover + '" alt="' + b.title + '"></div>'
+                + '<div class="book-info"><div class="book-title">' + b.title + '</div>'
+                + '<div class="book-author">' + b.author + ' · ' + b.year + '</div></div></div>';
+        });
+        document.getElementById('booksGrid').innerHTML = booksHTML;
+
+        // 年代按钮跳转
+        document.querySelectorAll('.era-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                window.location.href = 'search.html?era=' + encodeURIComponent(this.textContent);
+            });
+        });
+    </script>
+</body>
+</html>

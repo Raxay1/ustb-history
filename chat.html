@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校史问答 · 北科校史档案</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.chat-container{max-width:900px;margin:80px auto 40px;padding:0 20px}
+.chat-header{text-align:center;margin-bottom:24px}
+.chat-header h2{font-size:24px;color:#1a3a5c;margin-bottom:6px}
+.chat-header p{color:#888;font-size:14px}
+.chat-box{background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,0.08);display:flex;flex-direction:column;height:500px}
+.chat-messages{flex:1;overflow-y:auto;padding:20px}
+.msg{max-width:80%;margin-bottom:16px;padding:12px 16px;border-radius:12px;line-height:1.6;font-size:14px;animation:fadeIn .3s}
+.msg.user{background:#1a3a5c;color:#fff;margin-left:auto;text-align:right}
+.msg.bot{background:#f0f4f8;color:#333;margin-right:auto}
+.msg.bot .src{display:block;margin-top:6px;font-size:11px;color:#999}
+.msg.loading{background:#f0f4f8;color:#999;margin-right:auto;font-style:italic}
+.chat-input{padding:16px;border-top:1px solid #eee;display:flex;gap:10px}
+.chat-input input{flex:1;padding:12px 16px;border:1px solid #ddd;border-radius:24px;font-size:14px;outline:none}
+.chat-input input:focus{border-color:#1a3a5c}
+.chat-input button{background:#1a3a5c;color:#fff;border:none;padding:12px 24px;border-radius:24px;cursor:pointer;font-size:14px}
+.chat-input button:hover{opacity:.9}
+.chat-input button:disabled{opacity:.5;cursor:not-allowed}
+.status{text-align:center;font-size:12px;color:#aaa;margin-top:10px}
+.quick-qs{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 16px}
+.quick-qs button{background:#e8f0f8;border:1px solid #d0dce8;padding:6px 14px;border-radius:16px;cursor:pointer;font-size:12px;color:#1a3a5c;transition:.2s}
+.quick-qs button:hover{background:#d0dce8}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.msg{max-width:90%}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">北科校史档案 <span>USTB History</span></a>
+  <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="navLinks">            <li><a href="index.html" >首页</a></li>
+            <li><a href="index.html#timeline">时间线</a></li>
+            <li><a href="index.html#books">校史书架</a></li>
+            <li><a href="index.html#stories">精选故事</a></li>
+            <li><a href="chat.html" class="active">校史问答</a></li></ul>
+</nav>
+
+<div class="chat-container">
+<div class="chat-header">
+<h2> 校史问答</h2>
+<p>基于北京科技大学校史资料库，AI智能回答 · 数据来源：校史馆、百度百科</p>
+</div>
+
+<div class="chat-box">
+<div class="quick-qs" id="quickQs">
+  <button onclick="askQuick('北京科技大学是哪年成立的')">北科是哪年成立的？</button>
+  <button onclick="askQuick('学校原名是什么')">学校原名是什么？</button>
+  <button onclick="askQuick('首任校长是谁')">首任校长是谁？</button>
+  <button onclick="askQuick('学校什么时候更名为北京科技大学')">什么时候更名的？</button>
+  <button onclick="askQuick('211工程是什么时候入选的')">211工程什么时候入选？</button>
+  <button onclick="askQuick('校训是什么')">校训是什么？</button>
+</div>
+<div class="chat-messages" id="chatMessages">
+<div class="msg bot">你好！我是北科校史问答助手，可以回答关于北京科技大学历史的问题。你也可以在下方输入问题。</div>
+</div>
+<div class="chat-input">
+<input type="text" id="msgInput" placeholder="输入你的问题..." onkeydown="if(event.key==='Enter')sendMsg()">
+<button id="sendBtn" onclick="sendMsg()">发送</button>
+</div>
+</div>
+<div class="status" id="status">提示：需要先启动 RAG 后端服务（python run.py）</div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

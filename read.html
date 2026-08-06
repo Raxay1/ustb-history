@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在线阅读 · 北科校史档案</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d1117}
+.topbar{background:#161b22;border-bottom:1px solid #30363d;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;z-index:10}
+.topbar span{color:#8b949e;font-size:13px}
+.topbar a{color:#d4a853;text-decoration:none;font-size:14px;padding:6px 16px;border:1px solid #30363d;border-radius:6px}
+iframe{width:100%;height:calc(100vh - 50px);border:none}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">北科校史档案 <span>USTB History</span></a>
+  <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="index.html#timeline">时间线</a></li>
+    <li><a href="index.html#books">校史书架</a></li>
+    <li><a href="index.html#stories">精选故事</a></li>
+    <li><a href="chat.html">校史问答</a></li>
+  </ul>
+</nav>
+<div class="topbar">
+<span id="bookTitle">在线浏览</span>
+<a href="javascript:history.back()">← 返回</a>
+</div>
+<iframe id="pdfFrame" src=""></iframe>
+<script>
+function toggleMenu(){document.getElementById("navLinks").classList.toggle("open");document.querySelector(".hamburger").classList.toggle("open");}
+var p=new URLSearchParams(window.location.search);
+document.getElementById('bookTitle').textContent=decodeURIComponent(p.get('title')||'在线阅读');
+document.getElementById('pdfFrame').src=decodeURIComponent(p.get('pdf')||'');
+</script>
+</body>
+</html>
